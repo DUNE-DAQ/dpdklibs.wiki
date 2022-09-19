@@ -31,3 +31,26 @@ echo 1024 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepag
 
 /opt/dpdk/dpdk-22.03/usertools/dpdk-hugepages.py -m
 ```
+
+When we are running applications, we usually preload LD with the DPDK installation location:
+```
+export LD_LIBRARY_PATH=/usr/local/lib64/:$LD_LIBRARY_PATH
+export DPDK_LIB=/usr/local/lib64
+```
+
+Then.... finally the goal is....
+To run this app as np04daq or any user:
+```
+/opt/dpdk/dpdk-22.03/build/app/dpdk-testpmd
+```
+
+Tarballs for OFED and DPDK are under `/opt/MLNX_OFED` and `/opt/dpdk/`:
+```
+[root@np04-srv-021 MLNX_OFED]# ls
+MLNX_OFED_LINUX-5.6-2.0.9.0-rhel8.5-x86_64
+MLNX_OFED_LINUX-5.6-2.0.9.0-rhel8.5-x86_64.tgz
+```
+```
+[root@np04-srv-021 dpdk]# ls
+dpdk-22.03  dpdk-22.03.tar.gz
+```
