@@ -6,9 +6,9 @@ Installation arguments (will need some system packages installed: kernel-rpm-mac
 DPDK: /opt/dpdk/dpdk-22.03
 
 Build steps (no special parameters here):
-`
+```
 meson build
 cd build
 ninja
 ninja install
-`
+```
