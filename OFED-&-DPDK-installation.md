@@ -34,6 +34,11 @@ echo 1024 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepag
 /opt/dpdk/dpdk-22.03/usertools/dpdk-hugepages.py -m
 ```
 
+Give godlike persmissin for hugepages for every user:
+```
+chmod -R 777 /dev/hugepages
+```
+
 When we are running applications, we usually preload LD with the DPDK installation location:
 ```
 export LD_LIBRARY_PATH=/usr/local/lib64/:$LD_LIBRARY_PATH
@@ -55,4 +60,21 @@ MLNX_OFED_LINUX-5.6-2.0.9.0-rhel8.5-x86_64.tgz
 ```
 [root@np04-srv-021 dpdk]# ls
 dpdk-22.03  dpdk-22.03.tar.gz
+```
+
+**The error log with non root user is the following**:
+```
+[rsipos@np04-srv-022 app]$ ./dpdk-testpmd
+EAL: Detected CPU lcores: 48
+EAL: Detected NUMA nodes: 2
+EAL: Detected static linkage of DPDK
+EAL: Multi-process socket /run/user/57871/dpdk/rte/mp_socket
+EAL: Selected IOVA mode 'VA'
+EAL: Probe PCI driver: mlx5_pci (15b3:1019) device: 0000:5e:00.0 (socket 0)
+mlx5_common: Failed to create TIS using DevX
+mlx5_net: Failed to TIS 0 for bonding device mlx5_0.
+mlx5_net: TIS allocation failure
+mlx5_net: probe of PCI device 0000:5e:00.0 aborted after encountering an error: Cannot allocate memory
+mlx5_common: Failed to load driver mlx5_eth
+EAL: Requested device 0000:5e:00.0 cannot be used
 ```
