@@ -18,7 +18,7 @@ Ensure that the equipped memory modules are running at their max capable frequen
 |---|---|---|---|
 | Local APIC Mode  | X2APIC  |   | |
 | SMT Control  | Enable  | Opposite value than the manual suggest. We want SMT! | |
-| NPS  | **TO BE TESTED** | Desired Sub-NUMA clustering varies based on the amount of devices connected to the server. | |
+| AMD:NPS Intel:SNC  | **TO BE TESTED** | Desired Sub-NUMA clustering varies based on the amount of devices connected to the server. | |
 | IOMMU | Enabled | For vfio-pci driver and DPDK | |
 | Determinism control | Manual | Enabled toggling the next option below | |
 | Determinism Slider | Power | Ensure max perf level for each CPU | |
