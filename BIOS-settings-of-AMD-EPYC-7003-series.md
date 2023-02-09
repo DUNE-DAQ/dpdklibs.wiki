@@ -12,7 +12,7 @@ This documentation assumes that you are using an Intel E810-C card, on a Linux R
 (Any value not present here but in the manual, are on default factory settings that matches the manual.)
 
 | Name | Value |Description| Location | 
-|---|---|---|
+|---|---|---|---|
 | Local APIC Mode  | X2APIC  |   | |
 | SMT Control  | Enable  | Opposite value than the manual suggest. We want SMT! | |
 | NPS  | **TO BE TESTED** | Desired Sub-NUMA clustering varies based on the amount of devices connected to the server. | |
