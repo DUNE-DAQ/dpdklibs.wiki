@@ -9,9 +9,23 @@ This documentation assumes that you are using an Intel E810-C card, on a Linux R
 ### BIOS settings
 [Following the manual ](https://www.amd.com/en/server-docs/data-plane-development-kit-dpdk-tuning-guide-for-amd-epyc-7003-series-processors) ensure the following options:
 
-| Name | Value |Description|
+(Any value not present here but in the manual, are on default factory settings that matches the manual.)
+
+| Name | Value |Description| Location | 
 |---|---|---|
-| Local APIC Mode  | X2APIC  |   |
-| SMT Control  | Enable  | Opposite value than the manual suggest. We want SMT! |
-| NPS  | **TO BE TESTED** | Desired Sub-NUMA clustering varies based on the amount of devices connected to the server. |
-| 
+| Local APIC Mode  | X2APIC  |   | |
+| SMT Control  | Enable  | Opposite value than the manual suggest. We want SMT! | |
+| NPS  | **TO BE TESTED** | Desired Sub-NUMA clustering varies based on the amount of devices connected to the server. | |
+| IOMMU | Enabled | For vfio-pci driver and DPDK | |
+| Determinism control | Manual | Enabled toggling the next option below | |
+| Determinism Slider | Power | Ensure max perf level for each CPU | |
+| ACPI SRAT L3 Cache as NUMA domain | Disable | Don't show L3 caches as individual NUMA domains. **(Doesn't work due to clashing other option!)**| |
+| Fixed SOC P-State | P0 | Highest-performing Infinity Fabric P-State | |
+| LCLK Setting | 593 MHz | Set the RC frequency to be fixed to lower latency between the Northbridge and the rest of the I/O die. | |
+| L1/L2 Stream HW Prefetcher | Enable | | |
+| Core C-States | Enable(C0/C1) | Enables only non-deep, non-powergated sleep states | |
+| DF C-States | Disable | Disables sleep states for Data Fabric | |
+| xGMI Force Link Width Control | Forced | Enabled option below | |
+| xGMI Force Link Width | x2 | Forces link width to the minimum |  |
+| TSME | Disable | Disable Transparent Secure Memory Encryption which would result with a bit of memory latency penalty. | Memory->UMC->DDR4->Security | 
+
