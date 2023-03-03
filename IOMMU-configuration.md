@@ -15,7 +15,7 @@ vi /etc/default/grub
 add `iommu=nopt`
 
 ```
-GRUB_CMDLINE_LINUX="...iommu=nopt"
+GRUB_CMDLINE_LINUX="<...> amd_iommu=on iommu=nopt"
 ```
 
 ```
