@@ -1,6 +1,19 @@
 ### Ensure IOMMU is on in the BIOS
 AMD:
 
+```bash
+vi /etc/default/grub
+```
+
+add `iommu=nopt`
+
+```
+GRUB_CMDLINE_LINUX="...iommu=nopt"
+```
+
+```
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
 Intel:
 
 
