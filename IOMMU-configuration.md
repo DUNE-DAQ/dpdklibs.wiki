@@ -1,8 +1,8 @@
 ### Ensure IOMMU is on in the BIOS
 AMD:
+
 Intel:
 
-This documentation assumes that you are using an Intel E810-C card, on a Linux RHEL8 based operating system. (Instructions might differ for Mellanox/NVIDIA Connect-X 100G and 10G OCP NICs.)
 
 ### Kernel parameters for correct IOMMU settings
 Needs to be Translated mode:
