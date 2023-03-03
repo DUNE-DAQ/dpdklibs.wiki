@@ -1,5 +1,12 @@
 ### Ensure IOMMU is on in the BIOS
 AMD:
+Called IOMMU
+
+Intel:
+Called VT-d
+
+### Kernel parameters for correct IOMMU settings
+Needs to be Translated mode:
 
 ```bash
 vi /etc/default/grub
@@ -14,11 +21,6 @@ GRUB_CMDLINE_LINUX="...iommu=nopt"
 ```
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
-Intel:
-
-
-### Kernel parameters for correct IOMMU settings
-Needs to be Translated mode:
 
 ### Check in kernel logs correct IOMMU settings
 ```
