@@ -52,8 +52,6 @@ It will report the received rates of expected frames with size 7192. Lot of deta
 
 # Python tools TX/RX tests
 There are basic python scripts under `dpdklibs/scripts` called:
-```
-[wib_packet_receiver.py](https://github.com/DUNE-DAQ/dpdklibs/blob/develop/scripts/wib_packet_receiver.py)
-[wib_packet_sender.py](https://github.com/DUNE-DAQ/dpdklibs/blob/develop/scripts/wib_packet_sender.py)
-```
+* [wib_packet_receiver.py](https://github.com/DUNE-DAQ/dpdklibs/blob/develop/scripts/wib_packet_receiver.py)
+* [wib_packet_sender.py](https://github.com/DUNE-DAQ/dpdklibs/blob/develop/scripts/wib_packet_sender.py)
 It would be a good idea to have instructions here how to run a basic TX/RX on these hosts.
