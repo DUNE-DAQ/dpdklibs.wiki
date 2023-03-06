@@ -36,3 +36,12 @@ Clone `dpdklibs` into sourcecode:
 ```
 git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
 ```
+
+## Test frame receiver
+`dpdklibs` ships with a C++/DPDK based simple frame receiver. To run it in your DAQ environment:
+
+```
+dpdklibs_test_frame_receiver
+```
+
+It will report the received rates of expected frames with size 7192. Lot of details are hardcoded in this example application. It would be an essential step to improve this tool. (Variable sizes, dump few frames to file, etc.)
