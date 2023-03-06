@@ -49,6 +49,7 @@ HWMap file:
 1 1 0 1 3 np02-srv-002 0 0 1
 ```
 
+Generate daqconf with the following commands:
 ```
 daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./hwmap.txt dpdk_test
 ```
