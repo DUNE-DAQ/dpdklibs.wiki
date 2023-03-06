@@ -16,7 +16,7 @@ daqconf file:
     "emulator_mode": true,
     "readout_sends_tp_fragments": false,
     "enable_dpdk_reader": true,
-    "host_dpdk_reader": ["np02-srv-001"]
+    "host_dpdk_reader": ["np02-srv-002"]
   },
 
   "trigger": {
@@ -24,20 +24,20 @@ daqconf file:
     "trigger_window_before_ticks": 10000,
     "trigger_window_after_ticks": 10000,
     "trigger_rate_hz": 0.1,
-    "host_trigger": "np04-srv-021"
+    "host_trigger": "np04-srv-022"
   },
 
   "dataflow": {
-          "host_dfo": "np04-srv-021",
+          "host_dfo": "np04-srv-022",
           "apps": [
                   {
-                  "host_df": "np04-srv-021"
+                  "host_df": "np04-srv-022"
                   }
           ]
   },
 
   "hsi": {
-    "host_hsi": "np04-srv-021"
+    "host_hsi": "np04-srv-022"
   }
 }
 ```
