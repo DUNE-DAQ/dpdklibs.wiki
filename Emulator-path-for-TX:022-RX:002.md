@@ -39,6 +39,11 @@ Clone `dpdklibs` into sourcecode:
 git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
 ```
 
+After you setup your development environment, one extra environment setup is needed. One must source this file for DBT to pickup the DPDK installation under `/opt`:
+```
+source /opt/source-me-for-dpdk.sh
+```
+
 ## Test frame receiver
 `dpdklibs` ships with a C++/DPDK based simple frame receiver. To run it in your DAQ environment:
 
