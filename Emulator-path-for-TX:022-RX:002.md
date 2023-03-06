@@ -34,7 +34,5 @@ Setup a workarea as described on the [devarea instructions](https://github.com/D
 
 Clone `dpdklibs` into sourcecode:
 ```
-[rsipos@np02-srv-002 sourcecode (develop #%)]$ pwd
-/<workarea-directory>/sourcecode
-[rsipos@np02-srv-002 sourcecode (develop #%)]$ git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
+git clone https://github.com/DUNE-DAQ/dpdklibs.git -b develop
 ```
