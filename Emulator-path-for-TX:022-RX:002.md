@@ -30,6 +30,8 @@ Pktgen:/> start 0
 ```
 
 # Receiver (RX) on 002
+The host to be used as a frame receiver based on DPDK is: `np02-srv-002`
+
 Setup a workarea as described on the [devarea instructions](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-development-software-area).
 
 Clone `dpdklibs` into sourcecode:
