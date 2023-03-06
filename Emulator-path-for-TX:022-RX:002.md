@@ -1,4 +1,8 @@
-# Emulator (TX) on 022
+# Python tools TX/RX tests
+
+# DPDK based TX/RX
+
+## Emulator (TX) on 022
 Resources (OFED and DPDK) are under `/opt` on 021 and 022. We use `pktgen` to generate a fix-rate flow of UDP JUMBO frames.
 Start `pktgen` with the pre-defined configuration via running as root the following script:
 ```
@@ -25,7 +29,7 @@ Start the flow of data on the port:
 Pktgen:/> start 0
 ```
 
-# Receiver (RX) on 002
+## Receiver (RX) on 002
 The host to be used as a frame receiver based on DPDK is: `np02-srv-002`
 
 Setup a workarea as described on the [devarea instructions](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-development-software-area).
@@ -40,7 +44,7 @@ After you setup your development environment, one extra environment setup is nee
 source /opt/source-me-for-dpdk.sh
 ```
 
-## Test frame receiver
+### Test frame receiver
 `dpdklibs` ships with a C++/DPDK based simple frame receiver. To run it in your DAQ environment:
 ```
 dpdklibs_test_frame_receiver
