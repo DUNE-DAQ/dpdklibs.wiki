@@ -59,19 +59,19 @@ Apply patch to `readout` app (`dpdk_test/data/runp02srv0020_conf.json`) for the 
         {
             "data": {
                 "card_id": 0,
-                "dest_ip": "10.73.139.17",
+                "dest_ip": "10.73.139.26",
                 "eal_arg_list": "-l 0-1 -n 3 -- -m [0:1].0 -j",
                 "ip_sources": [
                     {
                         "id": 0,
-                        "ip": "10.73.139.100",
-                        "lcore": 16,
+                        "ip": "10.73.139.17",
+                        "lcore": 0,
                         "rx_q": 0
                     }
                 ],
                 "rx_cores": [
                     {
-                        "lcore_id": 16,
+                        "lcore_id": 0,
                         "rx_qs": [
                             0
                         ]
