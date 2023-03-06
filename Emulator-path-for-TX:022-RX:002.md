@@ -10,6 +10,7 @@ Start `pktgen` with the pre-defined configuration via running as root the follow
 
 The pre-defined configs are setting the destination MAC and IP addresses of `np02-srv-002` already.
 You should see the `pktgen` control console GUI. You can modify different parameters of the packet generation.
+
 Modify the rate to 1% of the available bandwidth of the output port:
 
 ```
