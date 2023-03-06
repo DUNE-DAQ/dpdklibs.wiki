@@ -31,3 +31,10 @@ Pktgen:/> start 0
 
 # Receiver (RX) on 002
 Setup a workarea as described on the [devarea instructions](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-development-software-area).
+
+Clone `dpdklibs` into sourcecode:
+```
+[rsipos@np02-srv-002 sourcecode (develop #%)]$ pwd
+/<workarea-directory>/sourcecode
+[rsipos@np02-srv-002 sourcecode (develop #%)]$ git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+```
