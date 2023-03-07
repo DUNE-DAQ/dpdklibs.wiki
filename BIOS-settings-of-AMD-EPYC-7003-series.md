@@ -3,8 +3,8 @@ Always ensure that the selected motherboard, CPU and chipset combination is comp
 
 This documentation assumes that you are using an Intel E810-C card, on a Linux RHEL8 based operating system. (Instructions might differ for Mellanox/NVIDIA Connect-X 100G and 10G OCP NICs.)
 
-AMD Server User Manual:
-https://download.gigabyte.com/FileList/Manual/server_manual_r182-z90_z91_z92_e_10.pdf?v=61957b50e1cfda01ca59e2cc61ed56a1
+AMD Server User Manual can be found [here](https://download.gigabyte.com/FileList/Manual/server_manual_r182-z90_z91_z92_e_10.pdf?v=61957b50e1cfda01ca59e2cc61ed56a1)
+
 RS FIXME: ADD DMIDECODE -T2 for MOBO PRODUCT ID
 
 ### Installation
