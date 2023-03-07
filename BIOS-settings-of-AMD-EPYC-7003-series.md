@@ -14,7 +14,7 @@ RS FIXME: ADD DMIDECODE -T2 for MOBO PRODUCT ID
 Ensure that the equipped memory modules are running at their max capable frequency. Either configuration achieves maximum memory bandwidth and lowest latency in SoC P0 Power State mode with 1600 MHz MEMCLK and 1600 MHz FCLK. Might be needed to tune and OC the settings manually. Location of these settings varies based on MOBO/BIOS/Chipset.
 
 ### BIOS settings
-[Following the manual ](https://www.amd.com/en/server-docs/data-plane-development-kit-dpdk-tuning-guide-for-amd-epyc-7003-series-processors) ensure the following options:
+[Following the DPDK Tuning manual for AMD EPYC ](https://www.amd.com/en/server-docs/data-plane-development-kit-dpdk-tuning-guide-for-amd-epyc-7003-series-processors) ensure the following options:
 
 (Any value not present here but in the manual, are on default factory settings that matches the manual.)
 
