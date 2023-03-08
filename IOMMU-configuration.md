@@ -23,13 +23,16 @@ grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
 ### Check in kernel logs correct IOMMU settings
-```
-[root@np02-srv-001 ~]# cat /var/log/messages | grep -i IOMMU
-Mar  3 10:49:56 np02-srv-001 kernel: Command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-4.18.0-448.el8.x86_64 root=/dev/mapper/sysvg-root ro crashkernel=auto rd.lvm.lv=sysvg/root console=ttyS0,115200 console=tty0 iommu=nopt
-Mar  3 10:49:56 np02-srv-001 kernel: Kernel command line: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-4.18.0-448.el8.x86_64 root=/dev/mapper/sysvg-root ro crashkernel=auto rd.lvm.lv=sysvg/root console=ttyS0,115200 console=tty0 iommu=nopt
-Mar  3 10:49:57 np02-srv-001 kernel: iommu: Default domain type: Translated (set via kernel command line)
-Mar  3 10:49:57 np02-srv-001 kernel: iommu: DMA domain TLB invalidation policy: lazy mode 
-Mar  3 10:49:57 np02-srv-001 dracut-cmdline[504]: Using kernel command line parameters: BOOT_IMAGE=(hd0,gpt2)/vmlinuz-4.18.0-448.el8.x86_64 root=/dev/mapper/sysvg-root ro crashkernel=auto rd.lvm.lv=sysvg/root console=ttyS0,115200 console=tty0 iommu=nopt
+Look for iommu group additions in the kernel logs:
 
+```
+[root@np02-srv-001 ~]# cat /var/log/messages | grep -i iommu
+...
+Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e1:00.1: Adding to iommu group 125
+Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e2:00.0: Adding to iommu group 126
+Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e2:00.2: Adding to iommu group 127
+Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e3:00.0: Adding to iommu group 128
+Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e3:00.2: Adding to iommu group 129
+...
 ```
 
