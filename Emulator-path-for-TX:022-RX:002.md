@@ -51,6 +51,8 @@ dpdklibs_test_frame_receiver
 
 It will report the received rates of expected frames with size 7192. Lot of details are hardcoded in this example application. It would be an essential step to improve this tool. (Variable sizes, dump few frames to file, etc.)
 
+-> JCF, Mar-20-2023: with the merging of https://github.com/DUNE-DAQ/dpdklibs/pull/38, improvements have now been made to `dpdklibs_test_frame_receiver`
+
 # Python tools TX/RX tests
 There are basic python scripts under `dpdklibs/scripts` called:
 * [wib_packet_receiver.py](https://github.com/DUNE-DAQ/dpdklibs/blob/develop/scripts/wib_packet_receiver.py)
