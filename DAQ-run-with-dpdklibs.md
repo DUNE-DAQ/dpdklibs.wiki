@@ -21,9 +21,9 @@ daqconf file:
 
   "trigger": {
     "trigger_activity_config": {"prescale":1000},
-    "trigger_window_before_ticks": 10000,
-    "trigger_window_after_ticks": 10000,
-    "trigger_rate_hz": 0.1,
+    "trigger_window_before_ticks": 2144,
+    "trigger_window_after_ticks": 260000,
+    "trigger_rate_hz": 1.0
     "host_trigger": "np04-srv-022"
   },
 
