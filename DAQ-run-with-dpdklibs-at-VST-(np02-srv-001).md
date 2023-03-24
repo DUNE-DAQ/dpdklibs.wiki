@@ -51,7 +51,7 @@ Apply patch to `readout` app (`dpdk_test/data/runp02srv0010_conf.json`) for the 
 ```
       {
             "data": {
-                "card_id": 1,
+                "card_id": 0,
                 "dest_ip": "10.73.139.22",
                 "eal_arg_list": "-l 0-1 -n 3 -- -m [0:1].0 -j",
                 "ip_sources": [
