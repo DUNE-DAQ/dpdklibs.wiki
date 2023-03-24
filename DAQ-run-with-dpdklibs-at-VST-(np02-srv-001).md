@@ -14,7 +14,7 @@ daqconf file:
     "clock_speed_hz": 62500000,
     "eth_mode": true,
     "data_rate_slowdown_factor": 1,
-    "emulator_mode": true,
+    "emulator_mode": false,
     "readout_sends_tp_fragments": false,
     "enable_dpdk_reader": true,
     "host_dpdk_reader": ["np02-srv-001"]
