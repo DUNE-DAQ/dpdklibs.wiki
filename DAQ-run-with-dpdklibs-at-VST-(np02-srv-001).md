@@ -1,5 +1,6 @@
-# Prerequisites
-Establish a working emulator chain similar to the [TX/RX test wiki](https://github.com/DUNE-DAQ/dpdklibs/wiki/Emulator-path-for-TX:022-RX:002).
+# Work area setup
+
+
 
 # Generate configuration
 daqconf file:
