@@ -47,26 +47,33 @@ Generate daqconf with the following commands:
 daqconf_multiru_gen -c ./daqconf.json --hardware-map-file ./hwmap.txt dpdk_test
 ```
 
-Apply patch to `readout` app (`dpdk_test/data/runp02srv0020_conf.json`) for the `nic_reader` plugin:
+Apply patch to `readout` app (`dpdk_test/data/runp02srv0010_conf.json`) for the `nic_reader` plugin:
 ```
-        {
+      {
             "data": {
-                "card_id": 0,
-                "dest_ip": "10.73.139.26",
+                "card_id": 1,
+                "dest_ip": "10.73.139.22",
                 "eal_arg_list": "-l 0-1 -n 3 -- -m [0:1].0 -j",
                 "ip_sources": [
                     {
                         "id": 0,
-                        "ip": "10.73.139.17",
-                        "lcore": 0,
+                        "ip": "10.73.139.25",
+                        "lcore": 1,
                         "rx_q": 0
-                    }
+                    },
+                    {
+                        "id": 1,
+                        "ip": "10.73.139.24",
+                        "lcore": 1,
+                        "rx_q": 1
+                    },
                 ],
                 "rx_cores": [
                     {
-                        "lcore_id": 0,
+                        "lcore_id": 1,
                         "rx_qs": [
-                            0
+                            0,
+                            1
                         ]
                     }
                 ],
