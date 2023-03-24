@@ -17,7 +17,7 @@ daqconf file:
     "emulator_mode": true,
     "readout_sends_tp_fragments": false,
     "enable_dpdk_reader": true,
-    "host_dpdk_reader": ["np02-srv-002"]
+    "host_dpdk_reader": ["np02-srv-001"]
   },
 
   "trigger": {
@@ -25,20 +25,6 @@ daqconf file:
     "trigger_window_before_ticks": 2144,
     "trigger_window_after_ticks": 260000,
     "trigger_rate_hz": 1.0
-    "host_trigger": "np04-srv-022"
-  },
-
-  "dataflow": {
-          "host_dfo": "np04-srv-022",
-          "apps": [
-                  {
-                  "host_df": "np04-srv-022"
-                  }
-          ]
-  },
-
-  "hsi": {
-    "host_hsi": "np04-srv-022"
   }
 }
 ```
@@ -46,8 +32,14 @@ daqconf file:
 HWMap file:
 ```
 # DRO_SourceID DetLink DetSlot DetCrate DetID DRO_Host DRO_Card DRO_SLR DRO_Link
-0 0 0 1 3 np02-srv-002 0 0 0
-1 1 0 1 3 np02-srv-002 0 0 1
+0 0 0 1 3 np02-srv-001 0 0 0
+1 1 0 1 3 np02-srv-001 0 0 1
+2 2 0 1 3 np02-srv-001 0 0 2
+3 3 0 1 3 np02-srv-001 0 0 3
+64 4 0 1 3 np02-srv-001 0 0 4
+65 5 0 1 3 np02-srv-001 0 0 5
+66 6 0 1 3 np02-srv-001 0 0 6
+67 7 0 1 3 np02-srv-001 0 0 7
 ```
 
 Generate daqconf with the following commands:
