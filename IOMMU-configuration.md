@@ -14,9 +14,19 @@ vi /etc/default/grub
 
 add `iommu=nopt`
 
+On AMD:
+
 ```
 GRUB_CMDLINE_LINUX="<...> amd_iommu=on iommu=nopt"
 ```
+
+On Intel:
+
+```
+GRUB_CMDLINE_LINUX="<...> intel_iommu=on"
+```
+
+Then:
 
 ```
 grub2-mkconfig -o /boot/grub2/grub.cfg
