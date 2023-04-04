@@ -23,7 +23,8 @@ Example of (minimal) information required to steer incoming udp streams to queue
 This information needs to be injected into the configuration structure below (that needs to be expanded)
 
 ```json
-           "data": {
+       {
+            "data": {
                 "card_id": 0,
                 "dest_ip": "10.73.139.22",
                 "eal_arg_list": "-l 0-1 -n 3 -- -m [0:1].0 -j",
@@ -49,19 +50,19 @@ This information needs to be injected into the configuration structure below (th
                     {
                         "id": 3,
                         "ip": "10.73.139.24",
-                        "lcore": 1,
+                        "lcore": 2,
                         "rx_q": 3
                     },
                     {
                         "id": 4,
                         "ip": "10.73.139.28",
-                        "lcore": 1,
+                        "lcore": 2,
                         "rx_q": 4
                     },
                     {
                         "id": 5,
                         "ip": "10.73.139.29",
-                        "lcore": 1,
+                        "lcore": 2,
                         "rx_q": 5
                     }
                 ],
@@ -71,7 +72,12 @@ This information needs to be injected into the configuration structure below (th
                         "rx_qs": [
                             0,
                             1,
-                            2,
+                            2
+                        ]
+                    },
+                    {
+                        "lcore_id": 2,
+                        "rx_qs": [
                             3,
                             4,
                             5
@@ -81,4 +87,5 @@ This information needs to be injected into the configuration structure below (th
                 "with_drop_flow": false
             },
             "match": "nic_reader"
+        }
 ```
