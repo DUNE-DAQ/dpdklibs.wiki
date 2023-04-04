@@ -1,6 +1,6 @@
 Example of (minimal) information required to steer incoming udp streams to queues.
 
-
+```
 | RO src id | det strm | det slot | det crate | det id |     host     | phys card (idx) | iface (idx) |    src ip    |
 |-----------|----------|----------|-----------|--------|--------------|-----------------|-------------|--------------|
 |         0 |        0 |        1 |         5 |      3 | np02-srv-001 |               0 |           0 | 10.73.139.30 |
@@ -19,7 +19,7 @@ Example of (minimal) information required to steer incoming udp streams to queue
 |        13 |       65 |        3 |         5 |      3 | np02-srv-001 |               0 |           0 | 10.73.139.25 |
 |        14 |       66 |        3 |         5 |      3 | np02-srv-001 |               0 |           0 | 10.73.139.25 |
 |        15 |       67 |        3 |         5 |      3 | np02-srv-001 |               0 |           0 | 10.73.139.25 |
-
+```
 This information needs to be injected into the configuration structure below (that needs to be expanded)
 
 ```json
