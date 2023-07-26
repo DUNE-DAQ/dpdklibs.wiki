@@ -39,7 +39,8 @@ Ensure that the equipped memory modules are running at their max capable frequen
 #### Explored issues
 1. Setting the NBIO LCLK frequency to fixed 593 MHz caused issues and packet drops between NIC and MOBO/CPU EPYC 7003 series!
 Explanation of LCLK for reference:
-```
+
+`
 NBIO Link Clock Frequency
 The NBIOs (4x per AMD EPYC™ processor) are the serializers/deserializers (also known as "SerDes") that convert and prepare the I/O signals for the processor's 128 external I/O interface lanes (32 per NBIO).
 
@@ -48,4 +49,4 @@ LCLK (short for link clock frequency) controls the link speed of the internal bu
 For AMD EPYC™ 7002 series processors, this setting cannot be modified via configuration options in the server BIOS alone. Instead, the AMD-IOPM-UTIL (see Section 3.2.3) must be run at every server boot to disable Dynamic Power Management for all PCIe Root Complexes and NBIOs within the system and to lock the logic into the highest performance operational mode.
 
 For AMD EPYC™ 7003 series processors, configuring all NBIOs to be in "Enhanced Preferred I/O" mode is sufficient to enable highest link clock frequency for the NBIO components.
-```
+`
