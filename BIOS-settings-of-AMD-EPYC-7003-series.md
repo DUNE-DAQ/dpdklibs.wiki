@@ -28,7 +28,7 @@ Ensure that the equipped memory modules are running at their max capable frequen
 | Determinism Slider | Power | Ensure max perf level for each CPU | |
 | ACPI SRAT L3 Cache as NUMA domain | Disable | Don't show L3 caches as individual NUMA domains. **(Doesn't work due to clashing other option!)**| |
 | Fixed SOC P-State | P0 | Highest-performing Infinity Fabric P-State | |
-| LCLK Setting | 593 MHz | Set the RC frequency to be fixed to lower latency between the Northbridge and the rest of the I/O die. | |
+| LCLK Setting | 593 MHz | Set the RC frequency to be fixed to lower latency between the Northbridge and the rest of the I/O die. | NBIO Common Options -> SMU Common Options -> LCLK Frequency Control |
 | L1/L2 Stream HW Prefetcher | Enable | | |
 | Core C-States | Enable(C0/C1) | Enables only non-deep, non-powergated sleep states | |
 | DF C-States | Disable | Disables sleep states for Data Fabric | |
