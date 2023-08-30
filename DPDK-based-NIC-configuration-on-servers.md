@@ -21,7 +21,7 @@ For using the device with DPDK, we are using the Virtual Function I/O driver. DP
 
 `dpdk-devbind.py -s | grep E810`
 
-You should see something like this:
+You should see something like this for non-configured NICs:
 
 ```
 0000:98:00.0 'Ethernet Controller E810-C for QSFP 1592' if=ens6f0 drv=ice unused=vfio-pci,uio_pci_generic
