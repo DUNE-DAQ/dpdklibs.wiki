@@ -48,8 +48,8 @@ sudo modprobe vfio_pci
 ```
 echo "Add Hugepages on every NUMA node..."
 dpdk-hugepages.py -c
-echo 2048 > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
-echo 2048 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepages
+sudo echo 2048 > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+sudo echo 2048 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepages
 dpdk-hugepages.py -m
 ```
 
@@ -62,6 +62,15 @@ dpdk-devbind.py -u 0000:98:00.0
 dpdk-devbind.py -u 0000:98:00.1
 dpdk-devbind.py -b vfio-pci 0000:98:00.0
 dpdk-devbind.py -b vfio-pci 0000:98:00.1
+```
+
+## Use the "hack" for permissions
+For giving absolute permissions for everyone on the server to use DPDK enabled NICs over VFIO, do this:
+
+```
+echo "Nuke permissions for HugeP and VFIO devs..."
+sudo chmod -R 777 /dev/hugepages
+sudo chmod -R 777 /dev/vfio
 ```
 
 ### Example script
