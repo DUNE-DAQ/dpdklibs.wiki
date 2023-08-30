@@ -1,6 +1,6 @@
 Source a DUNE-DAQ environment in order to get access to DPDK tools.
 
-**REMINDER meanwhile following these instructions: Naturally, the interface names, PCIe device IDs, available NUAM nodes may differ on different systems! Update these to the values that you have on your system!**
+**DISCLAIMER for following these instructions: Naturally, the interface names, PCIe device IDs, available NUAM nodes may differ on different systems! Update these to the values that you have on your system!**
 
 ## NIC interfaces lookup
 We need to acquire the PCIe device IDs of the Ethernet NICs we are using. To look for available NICs, do:
