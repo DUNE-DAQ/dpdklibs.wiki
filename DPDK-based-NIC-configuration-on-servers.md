@@ -1,5 +1,7 @@
 Source a DUNE-DAQ environment in order to get access to DPDK tools.
 
+**REMINDER meanwhile following these instructions: Naturally, the interface names, PCIe device IDs, available NUAM nodes may differ on different systems! Update these to the values that you have on your system!**
+
 ## NIC interfaces lookup
 We need to acquire the PCIe device IDs of the Ethernet NICs we are using. To look for available NICs, do:
 
@@ -75,6 +77,7 @@ sudo chmod -R 777 /dev/vfio
 
 ### Example script
 The above steps can be automated via a following script. 
+
 **REMINDER: Naturally, the interface names, PCIe device IDs, available NUAM nodes may differ on different systems!**
 
 ```
