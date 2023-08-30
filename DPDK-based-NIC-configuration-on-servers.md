@@ -1,9 +1,9 @@
 Source a DUNE-DAQ environment in order to get access to DPDK tools.
 
 ## NIC interfaces lookup
-We need to acquire the PCIe device IDs of the Ethernet NICs we are using.
+We need to acquire the PCIe device IDs of the Ethernet NICs we are using. To look for available NICs, do:
 
-`lspci | grep E810`
+`sudo lspci | grep E810`
 
 This results with something similar:
 
@@ -14,10 +14,55 @@ This results with something similar:
 
 This Intel NIC has device IDs `98:00.0` and `98:00.1`.
 
+## Binding the device with the VFIO driver
+For using the device with DPDK, we are using the Virtual Function I/O driver. DPDK has tools to do this.
 
+`dpdk-devbind.py -s | grep E810`
 
+You should see something like this:
 
-## Shut down the interface via 
+```
+0000:98:00.0 'Ethernet Controller E810-C for QSFP 1592' if=ens6f0 drv=ice unused=vfio-pci,uio_pci_generic
+0000:98:00.1 'Ethernet Controller E810-C for QSFP 1592' if=ens6f1 drv=ice unused=vfio-pci,uio_pci_generic
+```
+
+The interface names are `ens6f0` and `ens6f1`.
+
+## Shut down the interface
+First, we need to put the interface to DOWN state using the currently used kernel driver (ICE):
+
+```
+sudo ifconfig ens6f0 down
+sudo ifconfig ens6f1 down
+```
+
+## Load VFIO drivers
+
+```
+sudo modprobe uio_pci_generic
+sudo modprobe vfio_pci
+```
+
+## Configure hugepages and mount them for DPDK
+
+```
+echo "Add Hugepages on every NUMA node..."
+dpdk-hugepages.py -c
+echo 2048 > /sys/devices/system/node/node0/hugepages/hugepages-2048kB/nr_hugepages
+echo 2048 > /sys/devices/system/node/node1/hugepages/hugepages-2048kB/nr_hugepages
+dpdk-hugepages.py -m
+```
+
+## Bind the NIC with the VFIO driver
+Now that both Hugepages and VFIO are enabled, we can swap drivers:
+
+```
+echo "Bind NIC port with VFIO-PCI instead of ICE"
+dpdk-devbind.py -u 0000:98:00.0
+dpdk-devbind.py -u 0000:98:00.1
+dpdk-devbind.py -b vfio-pci 0000:98:00.0
+dpdk-devbind.py -b vfio-pci 0000:98:00.1
+```
 
 ### Example script
 The above steps can be automated via a following script
