@@ -1,4 +1,26 @@
-# Example script that needs to be executed after every reboot of the server
+Source a DUNE-DAQ environment in order to get access to DPDK tools.
+
+## NIC interfaces lookup
+We need to acquire the PCIe device IDs of the Ethernet NICs we are using.
+
+`lspci | grep E810`
+
+This results with something similar:
+
+```
+98:00.0 Ethernet controller: Intel Corporation Ethernet Controller E810-C for QSFP (rev 02)
+98:00.1 Ethernet controller: Intel Corporation Ethernet Controller E810-C for QSFP (rev 02)
+```
+
+This Intel NIC has device IDs `98:00.0` and `98:00.1`.
+
+
+
+
+## Shut down the interface via 
+
+### Example script
+The above steps can be automated via a following script
 
 ```
 #!/bin/bash
