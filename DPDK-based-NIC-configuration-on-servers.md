@@ -74,7 +74,8 @@ sudo chmod -R 777 /dev/vfio
 ```
 
 ### Example script
-The above steps can be automated via a following script
+The above steps can be automated via a following script. 
+**REMINDER: Naturally, the interface names, PCIe device IDs, available NUAM nodes may differ on different systems!**
 
 ```
 #!/bin/bash
