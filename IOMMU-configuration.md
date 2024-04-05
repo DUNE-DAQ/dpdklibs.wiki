@@ -53,7 +53,7 @@ Found a workaround on [StackOverflow](https://stackoverflow.com/questions/655038
 If VT-D is not enabled in BIOS and kernel command line (grub option), the work around is to use 
 
 ```
-echo 1 > /sys/module/vfio/parameters/enable_unsafe_noiommu_mode, then follow the above steps.
+echo 1 > /sys/module/vfio/parameters/enable_unsafe_noiommu_mode
 ```
 
 To be investigated what is this parameter! 
