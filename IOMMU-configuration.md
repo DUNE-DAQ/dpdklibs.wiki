@@ -46,3 +46,14 @@ Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e3:00.2: Adding to iommu group 129
 ...
 ```
 
+### Binding Intel X710 or X722 10GbE NICs with VFIO
+We encountered a problem on Alma9 for binding 10Gb Intel NICs with the vfio-pci driver.
+Found a workaround on [StackOverflow](https://stackoverflow.com/questions/65503836/unable-to-bind-intel-nic-x710).
+
+If VT-D is not enabled in BIOS and kernel command line (grub option), the work around is to use 
+
+```
+echo 1 > /sys/module/vfio/parameters/enable_unsafe_noiommu_mode, then follow the above steps.
+```
+
+To be investigated what is this parameter! 
