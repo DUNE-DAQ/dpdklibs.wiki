@@ -32,6 +32,10 @@ Then:
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
+**ATTENTION:** With minor kernel 5.14.0-362.13.1.el9_3.x86_64, the kernel arguments passed were not respected by grub2-mkconfig.
+We needed to use grubby, as explained on [RHEL docs](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters_managing-monitoring-and-updating-the-kernel).
+
+
 ### Check in kernel logs correct IOMMU settings
 Look for iommu group additions in the kernel logs:
 
