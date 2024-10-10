@@ -46,14 +46,15 @@ grubby --update-kernel=ALL --args="nohz_full=2,3,66,67,4,5,68,69,34,35,98,99,36,
 Look for iommu group additions in the kernel logs:
 
 ```
-[root@np02-srv-001 ~]# cat /var/log/messages | grep -i iommu
+[root@np02-srv-031 ~]# cat /var/log/messages | grep iommu
 ...
-Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e1:00.1: Adding to iommu group 125
-Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e2:00.0: Adding to iommu group 126
-Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e2:00.2: Adding to iommu group 127
-Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e3:00.0: Adding to iommu group 128
-Mar  7 14:17:27 np02-srv-001 kernel: pci 0000:e3:00.2: Adding to iommu group 129
-...
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.2: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.3: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.4: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.5: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.6: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 kernel: pci 0000:ff:1e.7: Adding to iommu group 305
+Oct 10 10:10:25 np04-srv-031 dracut-cmdline[1418]: Using kernel command line parameters:    BOOT_IMAGE=(hd0,gpt2)/vmlinuz-5.14.0-362.8.1.el9_3.x86_64 root=/dev/mapper/sysvg-root ro crashkernel=1G-4G:192M,4G-64G:256M,64G-:512M rd.md.uuid=df038986:1ad0bc15:29952d5e:ea043c73 rd.lvm.lv=sysvg/root selinux=0 console=tty0 mitigations=off intel_iommu=on iommu=pt nohz_full=2,3,66,67,4,5,68,69,34,35,98,99,36,37,100,101 isolcpus=domain,managed_irq,2,3,66,67,4,5,68,69,34,35,98,99,36,37,100,101
 ```
 
 ### Binding Intel X710 or X722 10GbE NICs with VFIO
